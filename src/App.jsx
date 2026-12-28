@@ -1,19 +1,25 @@
 import {useState, useEffect} from "react";
+import "./App.css"
 
 function Scoreboard({score, bestScore}){
     return(
-      <div> 
-        <h2>Score: {score}</h2>
-        <h2>Best Score: {bestScore}</h2>
+      <div className="scoreboard">
+        <div className="score-box">
+          <span>Current Score</span>
+          <h2>{score}</h2>
+        </div>
+        <div className="score-box">
+          <span>Best Score</span>
+          <h2>{bestScore}</h2>
+        </div>
       </div>
     )
 }
 
 
-
 function ErrorMsg({pokemon}){
   return(
-    <div>
+    <div className="error-message">
       <h3>You already selected {pokemon.name}! </h3>
     </div>
   )
@@ -28,28 +34,31 @@ function WinMsg() {
         </div>
     );
 }
-
 function Card({pokemon, click, gameOver}){
     return(
-        <>
-            <button onClick={()=> (click(pokemon))} disabled={gameOver}> 
-                <h2>{pokemon.name}</h2>
-                <img src={pokemon.image} alt="image"></img>
-            </button>
-        </>
+        <button
+            className="pokemon-card"
+            onClick={() => click(pokemon)}
+            disabled={gameOver}
+        >
+            <img src={pokemon.image} alt={pokemon.name}/>
+            <h2>{pokemon.name}</h2>
+        </button>
     )
 }
-
-function Grid({pokemons, CardClick,gameOver}){
-  
-   
-  return(
-    <div>
-      {pokemons.map((pokemon)=> (
-        <Card key={pokemon.id} pokemon={pokemon} click={CardClick} gameOver={gameOver}/>
-      ))}
-    </div>
-  )
+function Grid({pokemons, CardClick, gameOver}){
+    return(
+        <div className="pokemon-grid">
+            {pokemons.map((pokemon)=> (
+                <Card
+                    key={pokemon.id}
+                    pokemon={pokemon}
+                    click={CardClick}
+                    gameOver={gameOver}
+                />
+            ))}
+        </div>
+    )
 }
 
 
@@ -143,7 +152,24 @@ console.log(clicked);
 
   return(
     <>
-        <h1>Memory Card Game</h1>
+        <h1 className="game-title">
+    <svg
+        className="pokeball-icon"
+        viewBox="0 0 100 100"
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <circle cx="50" cy="50" r="46" fill="white" stroke="#263445" strokeWidth="5"/>
+
+        <path d="M5 50 A45 45 0 0 1 95 50 H5Z" fill="#e63946"/>
+
+        <path d="M5 50 H95" stroke="#263445" strokeWidth="7"/>
+
+        <circle cx="50" cy="50" r="13" fill="white" stroke="#263445" strokeWidth="5"/>
+        <circle cx="50" cy="50" r="6" fill="#e63946"/>
+    </svg>
+
+    gotta catch'em all
+</h1>
         <div className="instructions">
     <h2>How to Play</h2>
     <p>
@@ -170,9 +196,11 @@ console.log(clicked);
             {hasWon && <WinMsg />}
 
             {gameOver && (
-    <button onClick={restartGame}>
-        Play Again
-    </button>
+    
+
+    <button className="play-again" onClick={restartGame}>
+    Play Again
+</button>
 )}
 
            
