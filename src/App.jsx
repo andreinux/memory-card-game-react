@@ -19,6 +19,16 @@ function ErrorMsg({pokemon}){
   )
 }
 
+function WinMsg() {
+    return (
+        <div className="win-message">
+            <h2>You Caught Them All!</h2>
+            <p>Incredible memory! You've successfully selected every Pokémon without repeating one.</p>
+            <p>You're a true Pokémon Master!</p>
+        </div>
+    );
+}
+
 function Card({pokemon, click}){
     return(
         <>
@@ -50,6 +60,7 @@ export default function App(){
     const [pokemons, setPokemons] = useState([]);
     const [clicked, setClicked] = useState([]);
     const [error, setError] = useState(null);
+    const [hasWon, setHasWon] = useState(false);
 
 
 //shuffle algorithm
@@ -59,9 +70,21 @@ function shuffleCards() {
     );
 }
 
-
+function restartGame() {
+    setClicked([]);
+    setScore(0);
+    setHasWon(false);
+}
 
 function CardClick(pokemon){
+
+  if (clicked.length + 1 === pokemons.length) {
+    setBestScore(score + 1);
+    setHasWon(true);
+   
+}
+
+
     if(!clicked.includes(pokemon.id)){
       setClicked([...clicked ,pokemon.id]);
       console.log("added");
@@ -80,7 +103,7 @@ function CardClick(pokemon){
       setError(pokemon);
     }
 
-    shuffleCards()
+    //shuffleCards()
 }
 
 
@@ -88,7 +111,7 @@ function CardClick(pokemon){
       
 useEffect(()=>  {
       async function getPokemon(){
-  const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=12")
+  const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=15")
 
   const data = await response.json();
 
@@ -118,6 +141,21 @@ console.log(clicked);
   return(
     <>
         <h1>Memory Card Game</h1>
+        <div className="instructions">
+    <h2>How to Play</h2>
+    <p>
+        Click on a Pokémon card to earn a point. 
+        Each Pokémon can only be selected once!
+    </p>
+    <p>
+        The cards will shuffle after every selection, 
+        so remember which Pokémon you've already clicked.
+    </p>
+    <p>
+        Select the same Pokémon twice and your score resets. 
+        Try to beat your best score!
+    </p>
+</div>
         <Scoreboard score={score} bestScore={bestScore}/>
 
             {error && <ErrorMsg pokemon={error} />}
@@ -125,6 +163,14 @@ console.log(clicked);
             <div className="container">
                 <Grid pokemons={pokemons} CardClick={CardClick}/>
             </div>
+
+            {hasWon && <WinMsg />}
+
+            <button onClick={restartGame}>
+                        Play Again
+                    </button>
+
+           
     </>
   )
 }
