@@ -71,6 +71,7 @@ export default function App(){
     const [error, setError] = useState(null);
     const [hasWon, setHasWon] = useState(false);
     const [gameOver, setGameOver] = useState(false);
+    
 
 
 //shuffle algorithm
@@ -86,6 +87,7 @@ function restartGame() {
     setGameOver(false);
     setError(null);
     shuffleCards();
+    setHasWon(false);
 }
 
 function CardClick(pokemon){
@@ -140,7 +142,7 @@ useEffect(()=>  {
     image: pokemon.sprites.front_default
   }))
 
-   setPokemons(cards);
+  setPokemons([...cards].sort(() => Math.random() - 0.5));
 }
 
     getPokemon();
