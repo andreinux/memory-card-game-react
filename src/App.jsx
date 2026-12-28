@@ -29,10 +29,10 @@ function WinMsg() {
     );
 }
 
-function Card({pokemon, click}){
+function Card({pokemon, click, gameOver}){
     return(
         <>
-            <button onClick={()=> (click(pokemon))}> 
+            <button onClick={()=> (click(pokemon))} disabled={gameOver}> 
                 <h2>{pokemon.name}</h2>
                 <img src={pokemon.image} alt="image"></img>
             </button>
@@ -40,13 +40,13 @@ function Card({pokemon, click}){
     )
 }
 
-function Grid({pokemons, CardClick}){
+function Grid({pokemons, CardClick,gameOver}){
   
    
   return(
     <div>
       {pokemons.map((pokemon)=> (
-        <Card key={pokemon.id} pokemon={pokemon} click={CardClick}/>
+        <Card key={pokemon.id} pokemon={pokemon} click={CardClick} gameOver={gameOver}/>
       ))}
     </div>
   )
@@ -61,6 +61,7 @@ export default function App(){
     const [clicked, setClicked] = useState([]);
     const [error, setError] = useState(null);
     const [hasWon, setHasWon] = useState(false);
+    const [gameOver, setGameOver] = useState(false);
 
 
 //shuffle algorithm
@@ -73,7 +74,9 @@ function shuffleCards() {
 function restartGame() {
     setClicked([]);
     setScore(0);
-    setHasWon(false);
+    setGameOver(false);
+    setError(null);
+    shuffleCards();
 }
 
 function CardClick(pokemon){
@@ -81,7 +84,7 @@ function CardClick(pokemon){
   if (clicked.length + 1 === pokemons.length) {
     setBestScore(score + 1);
     setHasWon(true);
-   
+   setGameOver(true);
 }
 
 
@@ -97,7 +100,7 @@ function CardClick(pokemon){
       if(score > bestScore){
           setBestScore(score);
       }
-
+      setGameOver(true);
       setScore(0);
       setClicked([]);
       setError(pokemon);
@@ -161,14 +164,16 @@ console.log(clicked);
             {error && <ErrorMsg pokemon={error} />}
 
             <div className="container">
-                <Grid pokemons={pokemons} CardClick={CardClick}/>
+                <Grid gameOver={gameOver} pokemons={pokemons} CardClick={CardClick}/>
             </div>
 
             {hasWon && <WinMsg />}
 
-            <button onClick={restartGame}>
-                        Play Again
-                    </button>
+            {gameOver && (
+    <button onClick={restartGame}>
+        Play Again
+    </button>
+)}
 
            
     </>
