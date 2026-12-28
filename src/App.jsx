@@ -115,7 +115,7 @@ function CardClick(pokemon){
       setError(pokemon);
     }
 
-    //shuffleCards()
+    shuffleCards()
 }
 
 
