@@ -10,24 +10,24 @@ function Scoreboard({score, bestScore}){
     )
 }
 
-function Card({pokemon}){
+function Card({pokemon, click}){
     return(
         <>
-            <div> 
+            <button onClick={click}> 
                 <h2>{pokemon.name}</h2>
                 <img src={pokemon.image} alt="image"></img>
-            </div>
+            </button>
         </>
     )
 }
 
-function Grid({pokemons}){
+function Grid({pokemons, CardClick}){
   
    
   return(
     <div>
       {pokemons.map((pokemon)=> (
-        <Card key={pokemon.id} pokemon={pokemon}/>
+        <Card key={pokemon.id} pokemon={pokemon} click={CardClick}/>
       ))}
     </div>
   )
@@ -39,7 +39,18 @@ export default function App(){
     const [score, setScore] = useState(0);
     //const [bestScore, setBestScore] = useState(0);
     const [pokemons, setPokemons] = useState([]);
+    const [clicked, setClicked] = useState([]);
 
+
+function CardClick(pokemon){
+    if(!clicked.includes(pokemon)){
+      setClicked([...clicked ,clicked.push(pokemon)]);
+      console.log("added");
+      setScore(score + 1);
+    }else{
+      console.log("already selected");
+    }
+}
       
 useEffect(()=>  {
       async function getPokemon(){
@@ -68,7 +79,7 @@ useEffect(()=>  {
 
 
 
-
+console.log(clicked);
 
   return(
     <>
@@ -77,7 +88,7 @@ useEffect(()=>  {
         <button onClick={()=> (setScore(score + 1))}>Add</button>
 
             <div className="container">
-                <Grid pokemons={pokemons}/>
+                <Grid pokemons={pokemons} CardClick={CardClick}/>
             </div>
     </>
   )
