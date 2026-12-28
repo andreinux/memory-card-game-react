@@ -1,5 +1,4 @@
 import {useState, useEffect} from "react";
-//import {Cardgrid} from "./cardGrid.jsx";
 
 function Scoreboard({score, bestScore}){
     return(
@@ -10,10 +9,18 @@ function Scoreboard({score, bestScore}){
     )
 }
 
+function ErrorMsg({pokemon}){
+  return(
+    <div>
+      <h3>You already selected {pokemon.name}! </h3>
+    </div>
+  )
+}
+
 function Card({pokemon, click}){
     return(
         <>
-            <button onClick={()=> (click(pokemon.id))}> 
+            <button onClick={()=> (click(pokemon))}> 
                 <h2>{pokemon.name}</h2>
                 <img src={pokemon.image} alt="image"></img>
             </button>
@@ -40,13 +47,18 @@ export default function App(){
     const [bestScore, setBestScore] = useState(0);
     const [pokemons, setPokemons] = useState([]);
     const [clicked, setClicked] = useState([]);
+    const [error, setError] = useState(null);
+
 
 
 function CardClick(pokemon){
-    if(!clicked.includes(pokemon)){
-      setClicked([...clicked ,clicked.push(pokemon)]);
+    if(!clicked.includes(pokemon.id)){
+      setClicked([...clicked ,pokemon.id]);
       console.log("added");
       setScore(score + 1);
+      setError(null);
+
+
     }else{
       console.log("already selected");
       if(score > bestScore){
@@ -55,6 +67,7 @@ function CardClick(pokemon){
 
       setScore(0);
       setClicked([]);
+      setError(pokemon);
     }
 }
       
@@ -91,6 +104,8 @@ console.log(clicked);
     <>
         <h1>Memory Card Game</h1>
         <Scoreboard score={score} bestScore={bestScore}/>
+
+            {error && <ErrorMsg pokemon={error} />}
 
             <div className="container">
                 <Grid pokemons={pokemons} CardClick={CardClick}/>
