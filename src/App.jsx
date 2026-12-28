@@ -13,7 +13,7 @@ function Scoreboard({score, bestScore}){
 function Card({pokemon, click}){
     return(
         <>
-            <button onClick={click}> 
+            <button onClick={()=> (click(pokemon.id))}> 
                 <h2>{pokemon.name}</h2>
                 <img src={pokemon.image} alt="image"></img>
             </button>
@@ -85,7 +85,6 @@ console.log(clicked);
     <>
         <h1>Memory Card Game</h1>
         <Scoreboard score={score}/>
-        <button onClick={()=> (setScore(score + 1))}>Add</button>
 
             <div className="container">
                 <Grid pokemons={pokemons} CardClick={CardClick}/>
