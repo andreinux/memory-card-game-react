@@ -37,7 +37,7 @@ function Grid({pokemons, CardClick}){
 
 export default function App(){
     const [score, setScore] = useState(0);
-    //const [bestScore, setBestScore] = useState(0);
+    const [bestScore, setBestScore] = useState(0);
     const [pokemons, setPokemons] = useState([]);
     const [clicked, setClicked] = useState([]);
 
@@ -49,6 +49,12 @@ function CardClick(pokemon){
       setScore(score + 1);
     }else{
       console.log("already selected");
+      if(score > bestScore){
+          setBestScore(score);
+      }
+
+      setScore(0);
+      setClicked([]);
     }
 }
       
@@ -84,7 +90,7 @@ console.log(clicked);
   return(
     <>
         <h1>Memory Card Game</h1>
-        <Scoreboard score={score}/>
+        <Scoreboard score={score} bestScore={bestScore}/>
 
             <div className="container">
                 <Grid pokemons={pokemons} CardClick={CardClick}/>
