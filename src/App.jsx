@@ -9,6 +9,8 @@ function Scoreboard({score, bestScore}){
     )
 }
 
+
+
 function ErrorMsg({pokemon}){
   return(
     <div>
@@ -50,6 +52,14 @@ export default function App(){
     const [error, setError] = useState(null);
 
 
+//shuffle algorithm
+function shuffleCards() {
+    setPokemons(prev =>
+        [...prev].sort(() => Math.random() - 0.5)
+    );
+}
+
+
 
 function CardClick(pokemon){
     if(!clicked.includes(pokemon.id)){
@@ -69,7 +79,12 @@ function CardClick(pokemon){
       setClicked([]);
       setError(pokemon);
     }
+
+    shuffleCards()
 }
+
+
+
       
 useEffect(()=>  {
       async function getPokemon(){
