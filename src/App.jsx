@@ -148,7 +148,6 @@ useEffect(()=>  {
 
 
 
-console.log(clicked);
 
   return(
     <>
